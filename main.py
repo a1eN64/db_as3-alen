@@ -53,7 +53,7 @@ def execute_schema_seed(section="all"):
 
     # Split schema vs seed data using the header marker in schema_seed.sql
     seed_marker = "-- 2. SEED DATA"
-    view_marker = "-- 3. VIEW OPERATION (Part 2 Item 8)"
+    view_marker = "-- 3. VIEW OPERATION"
 
     schema_part = full_sql.split(seed_marker)[0]
     rest = full_sql.split(seed_marker)[1]
@@ -473,7 +473,7 @@ def run_all():
 
 
 def main():
-    print("=== CSCI 341 Fall 2026 — Part 2 SQLAlchemy Control Panel ===")
+    print("=== Conference & Paper Review System — SQLAlchemy Control Panel ===")
     print("1   = Create tables")
     print("2   = Insert sample data & show row counts")
     print("3   = Update statements (3.1 & 3.2 with before/after + restore)")

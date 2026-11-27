@@ -228,7 +228,7 @@ class ReviewUpdate(BaseModel):
     review_submission_date: Optional[date] = None
 
 # --- FastAPI App ---
-app = FastAPI(title="CSCI 341 Conference & Paper Review System")
+app = FastAPI(title="Conference & Paper Review System")
 
 app.add_middleware(
     CORSMiddleware,
@@ -245,7 +245,7 @@ def get_db():
     finally:
         db.close()
 
-# --- Validation Helpers (Part 1 Required Application Checks) ---
+# --- Validation Helpers ---
 
 def check_no_self_review(db: Session, paper_id: int, reviewer_id: int):
     is_author = (
@@ -352,7 +352,7 @@ def read_conferences(db: Session = Depends(get_db)):
 def read_tracks(db: Session = Depends(get_db)):
     return db.query(TrackDB).order_by(TrackDB.track_id).all()
 
-# --- User Routes (with Author & Reviewer Profiles) ---
+# --- User Routes ---
 
 @app.get("/users")
 def read_users(db: Session = Depends(get_db)):
@@ -448,7 +448,7 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
         db.rollback()
         raise HTTPException(status_code=400, detail=f"Cannot delete user referenced as coordinator/chair: {str(e.orig)}")
 
-# --- Paper Routes (with Authors, Keywords, Versions & Session Validation) ---
+# --- Paper Routes ---
 
 @app.get("/papers")
 def read_papers(db: Session = Depends(get_db)):
@@ -654,7 +654,7 @@ def delete_session(session_id: int, db: Session = Depends(get_db)):
     db.commit()
     return {"ok": True}
 
-# --- Review Routes (with Self-Review Check) ---
+# --- Review Routes ---
 
 @app.get("/reviews")
 def read_reviews(db: Session = Depends(get_db)):
@@ -697,7 +697,7 @@ def delete_review(review_id: int, db: Session = Depends(get_db)):
     db.commit()
     return {"ok": True}
 
-# --- Clean Built-in Admin UI at "/" ---
+# --- Web Frontend ---
 ADMIN_HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>

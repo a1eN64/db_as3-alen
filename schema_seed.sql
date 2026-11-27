@@ -1,8 +1,3 @@
--- ============================================================================
--- CSCI 341 Database Systems — Fall 2026 — Assignment 3
--- Complete Schema, Constraints, Seed Data, and Schedule View (PostgreSQL)
--- ============================================================================
-
 -- ----------------------------------------------------------------------------
 -- 0. CLEANUP (Repeatable reset)
 -- ----------------------------------------------------------------------------
@@ -337,7 +332,7 @@ INSERT INTO review (review_id, paper_id, reviewer_id, overall_score, recommendat
 SELECT setval('review_review_id_seq', 12);
 
 -- ----------------------------------------------------------------------------
--- 3. VIEW OPERATION (Part 2 Item 8)
+-- 3. VIEW OPERATION
 -- ----------------------------------------------------------------------------
 
 CREATE VIEW accepted_paper_schedule AS
